@@ -118,7 +118,8 @@ combos = [iP,iQ(:)];
 
 % get distances for each point combination
 cP=P(combos(:,1),:); cQ=Q(combos(:,2),:);
-dists = sqrt(sum((cP - cQ).^2,2));
+% dists = sqrt(sum((cP - cQ).^2,2));
+dists = sqrt(sum(abs(cP - cQ).^2,2));
 
 % Now create a matrix of distances where D(n,m) is the distance of the nth
 % point in P from the mth point in Q. The maximum distance from any point

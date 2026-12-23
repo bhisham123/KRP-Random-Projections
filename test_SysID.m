@@ -1,11 +1,11 @@
-clc
-clear all
-close all
+% clc
+% clear all
+% close all
 
 maxNumCompThreads(1);
 
 addpath("sysID/")
-load mat/data_155_oct19.mat
+load sysID/mat/data_155_oct19.mat
 
 %setting parameter values
 ts = .01;
@@ -104,7 +104,7 @@ for k =1:length(Ranks)
     disp(['RandERA at r = ',num2str(r)])
     for i = 1:runs
         t3 = tic;
-        [A3,B3,C3,~] = impulse_era(markov,p,q,no,ni,r,'randsvd'); 
+        [A3,B3,C3,~] = impulse_era(markov,p,q,no,ni,r,'randsvdhankel'); 
         Time_rsvd(k,i) = toc(t3);
         lr3 = eig(A3);
         [hd,~] = HausdorffDist(lr3,eig_Ad);
@@ -114,7 +114,7 @@ end
 
 % file_name = './Experimental_results/SysID_results.mat';
 % save(file_name, 'Time_rsvd', 'Time_gauss', 'Time_krp', 'hd_rsvd', 'hd_gauss', 'hd_krp', 'Ranks');
-
+% 
 
 %% Ploting
 Time_rsvd = Time_rsvd(:,2:end);

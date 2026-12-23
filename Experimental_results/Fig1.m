@@ -54,7 +54,7 @@ legend('show', 'Location', 'northwest');
 xticks(Ranks);
 title('Runtime')
 file_name = "Fig1.png";
-% print(gcf, file_name, '-dpng', '-r300');
+print(gcf, file_name, '-dpng', '-r500');
 
 disp("Speeedup over R-Gauss")
 avg_gauss./avg_krp

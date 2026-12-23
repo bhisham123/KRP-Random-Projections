@@ -37,7 +37,8 @@ V1 = V(1:ncH-m , 1:r);
 sqS    = sqrt(S(1:r));
 invsqS = ones(r,1)./sqS;
 
-Ubar = U1'*U2;
+% Ubar = U1'*U2;
+Ubar = U1\U2;
 Ard = Ubar.*(invsqS*sqS');
 Brd = (sqS*ones(1,m)).*V1(1:m,:)';  
 Crd = U1(1:p,:).*(ones(p,1)*sqS');  
